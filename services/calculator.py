@@ -4,9 +4,16 @@ VAT_RATE = 0.20  # НДС 20%
 
 def calculate_order_total(order: dict) -> float:
     items = order.get("items", [])
+    if not items:
+        return 0.0
+
     subtotal = 0.0
     for item in items:
-        subtotal += item["price"] * item["qty"]
+        price = item["price"]
+        qty = item["qty"]
+        if price < 0 or qty < 0:
+            raise ValueError("Цена и количество товара не могут быть отрицательными")
+        subtotal += price * qty
 
     discount = 0.0
     if subtotal > 5000:
