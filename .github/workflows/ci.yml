@@ -20,3 +20,5 @@ jobs:
 
       - name: Run main.py
         run: python main.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
