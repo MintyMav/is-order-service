@@ -1,4 +1,4 @@
-# Модуль расчета стоимости заказа ИС "OrderService" (Версия 1.3.0)
+# Модуль расчета стоимости заказа ИС "OrderService" (Версия 1.2.1)
 
 VAT_RATE = 0.20  # НДС 20%
 
@@ -15,11 +15,10 @@ def calculate_order_total(order: dict) -> float:
             raise ValueError("Цена и количество товара не могут быть отрицательными")
         subtotal += price * qty
 
-    discount = 0.0
+    # Сначала скидка 10% (если сумма > 5000 руб.)
     if subtotal > 5000:
-        discount += subtotal * 0.10
-    if order.get("promo") == "PROMO2026" and subtotal >= 10000:
-        discount += subtotal * 0.15
+        subtotal = subtotal * 0.90
 
-    total_with_vat = (subtotal - discount) * (1 + VAT_RATE)
+    # Затем НДС 20% на сумму со скидкой
+    total_with_vat = subtotal * (1 + VAT_RATE)
     return round(total_with_vat, 2)

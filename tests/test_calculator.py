@@ -28,13 +28,5 @@ class TestOrderService(unittest.TestCase):
         report = generate_revenue_report([])
         self.assertEqual(report["average_check"], 0.0)
 
-    def test_promocode_2026(self):
-        # 45000 - 10% (4500) - 15% (6750) = 33750 * 1.20 = 40500.0
-        order = {
-            "items": [{"name": "Ноутбук", "price": 45000, "qty": 1}],
-            "promo": "PROMO2026"
-        }
-        self.assertEqual(calculate_order_total(order), 40500.0)
-
 if __name__ == "__main__":
     unittest.main()
